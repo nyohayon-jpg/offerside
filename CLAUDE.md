@@ -19,7 +19,7 @@ Offerside is a class project: a Next.js app that explains American college socce
 
 - The AI copies amounts from the offer. Only `supabase/functions/_shared/offerRules.ts` and `lib/trueCost.ts` calculate.
 - Users must never be able to change `profiles`: it holds their plan. What the player may edit is in `player_profiles`.
-- Every new table needs Row Level Security.
+- Every new table needs Row Level Security and its own `grant` lines (see `6_table_permissions.sql`). Without them, Supabase answers "permission denied".
 - Don't edit a migration that has already been pushed to Supabase. Add a new one with the next number.
 - Run the Supabase CLI as `npx supabase ...`. Don't run `supabase init` or `supabase start`.
 

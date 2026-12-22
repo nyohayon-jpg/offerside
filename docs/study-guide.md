@@ -15,6 +15,7 @@ Offerside helps soccer families outside the United States understand an American
 | Edge Function | A small program of ours that runs on Supabase's servers |
 | Secret key | A password that lets our program use OpenAI or Stripe |
 | Row Level Security | Database rules that decide which rows each user may see or change |
+| Table permissions (grants) | Which tables signed-in users may use at all, and whether they may only read or also change them (`6_table_permissions.sql`) |
 | OAuth | Signing in through Google, so we never see the person's password |
 | Webhook | A message that another service, here Stripe, sends to our app |
 | Migration | A numbered file that creates or changes database tables |
