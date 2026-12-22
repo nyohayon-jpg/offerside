@@ -4,8 +4,8 @@ const Footer = () => (
   <footer className="border-t py-6 text-center text-xs text-muted-foreground">
     <div className="mx-auto max-w-3xl space-y-1 px-4">
       <p>
-        Offerside gives information, not legal, visa or financial advice. Always confirm
-        the details with the college.
+        Offerside gives information, not legal, visa or financial advice. Always
+        confirm the details with the college.
       </p>
       <p>
         A class project based on{" "}

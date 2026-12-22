@@ -29,7 +29,8 @@ export function AddOffer() {
     disabled: isWorking,
     onDrop: ([file]) => {
       if (file) openAfter(() => uploadOffer(file));
-      else setError("Choose one PDF, JPG, PNG or WebP file, smaller than 5 MB.");
+      else
+        setError("Choose one PDF, JPG, PNG or WebP file, smaller than 5 MB.");
     },
     maxSize: 5 * 1024 * 1024,
     accept: {
@@ -54,7 +55,9 @@ export function AddOffer() {
           <div role="status">
             <LoaderCircle className="mx-auto h-8 w-8 animate-spin text-green-900" />
             <p className="mt-3 font-medium">Reading the offer</p>
-            <p className="text-sm text-muted-foreground">This can take up to a minute.</p>
+            <p className="text-sm text-muted-foreground">
+              This can take up to a minute.
+            </p>
           </div>
         ) : (
           <>
@@ -72,8 +75,8 @@ export function AddOffer() {
         </p>
       )}
       <p className="text-sm text-muted-foreground">
-        Only you can open the file. We send it to OpenAI so that its AI can read it. If you
-        are under 18, ask a parent before you upload.
+        Other users cannot open the file. We send it to OpenAI so that its AI
+        can read it. If you are under 18, ask a parent before you upload.
       </p>
       <Button
         variant="outline"

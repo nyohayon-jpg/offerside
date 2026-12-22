@@ -43,8 +43,8 @@ export default function Privacy() {
       <div>
         <h1 className="text-3xl font-bold">Privacy</h1>
         <p className="mt-2 text-muted-foreground">
-          Offerside is a class project that explains American college soccer offers. This
-          page was last changed on December 22, 2026.
+          Offerside is a class project that explains American college soccer
+          offers. This page was last changed on December 22, 2026.
         </p>
       </div>
       {sections.map((section) => (
@@ -58,8 +58,8 @@ export default function Privacy() {
         </section>
       ))}
       <p>
-        Before you upload an offer, you can cover names and addresses. The app only needs
-        the amounts and the conditions.
+        Before you upload an offer, you can cover names and addresses. The app
+        only needs the amounts and the conditions.
       </p>
     </div>
   );
