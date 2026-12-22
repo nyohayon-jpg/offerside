@@ -256,12 +256,14 @@ inspector_port = 8083
 # entrypoint = "./functions/MY_FUNCTION_NAME/index.ts"
 
 # Every function must be listed here, or Supabase's GitHub connection doesn't deploy it.
-# verify_jwt = true: Supabase refuses callers who aren't signed in.
+# verify_jwt is off because Supabase's own check works only with its old type of login
+# token. Each function checks the signed-in user itself (auth.getUser) before it does
+# anything else, and answers "Please sign in first" to everyone else.
 [functions.read-offer]
-verify_jwt = true
+verify_jwt = false
 
 [functions.create-stripe-session]
-verify_jwt = true
+verify_jwt = false
 
 # Stripe calls this function, and Stripe doesn't send a Supabase login token, so
 # Supabase must not require one. The function checks the Stripe-Signature header
