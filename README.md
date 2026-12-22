@@ -38,6 +38,8 @@ You need Node.js and accounts at Supabase, Google Cloud, OpenAI, Stripe and Verc
    npx supabase functions deploy
    ```
 
+   Or connect this repository in Supabase under **Project Settings > Integrations > GitHub** and turn on **Deploy to production**. Supabase then creates the tables and uploads the functions on every push to `main`.
+
 3. In Supabase, under **Edge Functions > Secrets**, add:
 
    | Name | Value |

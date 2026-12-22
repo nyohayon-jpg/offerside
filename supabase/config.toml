@@ -255,6 +255,14 @@ inspector_port = 8083
 # Supported file extensions are: .ts, .js, .mjs, .jsx, .tsx
 # entrypoint = "./functions/MY_FUNCTION_NAME/index.ts"
 
+# Every function must be listed here, or Supabase's GitHub connection doesn't deploy it.
+# verify_jwt = true: Supabase refuses callers who aren't signed in.
+[functions.read-offer]
+verify_jwt = true
+
+[functions.create-stripe-session]
+verify_jwt = true
+
 # Stripe calls this function, and Stripe doesn't send a Supabase login token, so
 # Supabase must not require one. The function checks the Stripe-Signature header
 # instead, with the webhook signing secret (STRIPE_WEBHOOK_SECRET).
