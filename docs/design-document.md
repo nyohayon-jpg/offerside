@@ -76,7 +76,8 @@ The class version uses Stripe's test mode, so nobody is charged.
 
 ## Trust and safety
 
-- Offers are private. Only the person who uploaded a file can open it.
+- Offers are private. Other users can't open them. The team that runs the app can reach stored data to maintain it.
+- A public privacy page says what the app stores, who receives it and how to delete it.
 - The AI reads and explains. Ordinary code does the arithmetic, and the family confirms every number first.
 - Uploaded offers are sent to OpenAI to be read, and the app says so before the upload.
 - Players under 18 need a parent's permission.

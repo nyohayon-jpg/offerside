@@ -1,3 +1,5 @@
+import Link from "next/link";
+
 const Footer = () => (
   <footer className="border-t py-6 text-center text-xs text-muted-foreground">
     <div className="mx-auto max-w-3xl space-y-1 px-4">
@@ -11,6 +13,11 @@ const Footer = () => (
           Task App by Pixegami
         </a>{" "}
         (CC BY-NC 4.0). Payments are in test mode.
+      </p>
+      <p>
+        <Link href="/privacy" className="underline">
+          Privacy
+        </Link>
       </p>
     </div>
   </footer>
