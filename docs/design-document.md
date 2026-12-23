@@ -1,6 +1,6 @@
 # Offerside: design document
 
-**Team members:** Nadav Yehuda Ohayon, Rafi Cornick, Noach Beitler · **Version:** 2, describes the first version of the app, December 22, 2026
+**Team members:** Nadav Yehuda Ohayon, Rafi Cornick, Noach Beitler · **Version:** 3, describes the app with the new design and live exchange rates, December 23, 2026
 
 Offerside is a working name. The app helps international soccer players and their families see what an American college scholarship offer will really cost them, before they say yes.
 
@@ -31,6 +31,9 @@ International families carry extra weight here. They cannot get U.S. government 
 4. **True cost.** The family checks the numbers the AI found, next to the words in the offer they came from. The app then calculates the four-year cost in dollars and in their own currency, and compares it with their budget.
 5. **My offers.** The dashboard lists every offer with what the family would pay, so the cheapest one is easy to see.
 6. **Questions for the coach.** The app writes the missing points as polite questions in English. The player copies them into an email. The app never contacts a coach by itself.
+7. **Live exchange rates.** Amounts in the family's currency use the European Central Bank's newest rates, through [Frankfurter](https://frankfurter.dev/). If the service doesn't answer, the app uses rates saved in our database.
+
+The budget is the "offside line" on every chart: an offer above the line costs more than the family can pay. Visitors can try this on the home page with an invented offer, without signing in.
 
 ### Example (invented numbers)
 

@@ -25,7 +25,7 @@ export function useAuth(): UseAuthReturn {
         supabase.from("profiles").select("*").eq("user_id", userId).single(),
         supabase
           .from("usage_tracking")
-          .select("offers_read")
+          .select("*")
           .eq("user_id", userId)
           .eq("year_month", new Date().toISOString().slice(0, 7))
           .maybeSingle(),

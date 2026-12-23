@@ -10,7 +10,19 @@ const config: Config = {
   ],
   theme: {
     extend: {
+      fontFamily: { sans: ["var(--font-archivo)", "system-ui", "sans-serif"] },
       colors: {
+        // The pitch, the yellow card, and the "money stops" color in the charts.
+        pitch: {
+          50: "#eef5f0",
+          100: "#d6e7dc",
+          300: "#86b49a",
+          600: "#1f7a4d",
+          900: "#14532d",
+          950: "#0d3a20",
+        },
+        yellowcard: "#fde047",
+        stops: "#eda100",
         background: "hsl(var(--background))",
         foreground: "hsl(var(--foreground))",
         card: {

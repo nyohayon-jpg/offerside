@@ -2,6 +2,7 @@
 
 import { Suspense } from "react";
 import { useSearchParams } from "next/navigation";
+import { Page } from "@/components/Page";
 import { LoadingSkeleton } from "@/components/LoadingSkeleton";
 import { AddOffer } from "@/components/AddOffer";
 import { OfferDetails } from "@/components/OfferDetails";
@@ -14,8 +15,10 @@ function OfferContent() {
 
 export default function OfferPage() {
   return (
-    <Suspense fallback={<LoadingSkeleton />}>
-      <OfferContent />
-    </Suspense>
+    <Page>
+      <Suspense fallback={<LoadingSkeleton />}>
+        <OfferContent />
+      </Suspense>
+    </Page>
   );
 }

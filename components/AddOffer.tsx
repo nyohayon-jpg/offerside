@@ -43,17 +43,17 @@ export function AddOffer() {
 
   return (
     <div className="space-y-6">
-      <h1 className="text-2xl font-bold">Add an offer</h1>
+      <h1 className="display text-3xl sm:text-4xl">Add an offer</h1>
       <div
         {...getRootProps()}
-        className={`cursor-pointer rounded-lg border-2 border-dashed bg-white p-10 text-center ${
-          isDragActive ? "border-green-900 bg-green-50" : "border-input"
+        className={`cursor-pointer rounded-2xl border-2 border-dashed bg-white p-12 text-center transition-colors hover:border-pitch-600 ${
+          isDragActive ? "border-pitch-600 bg-pitch-50" : "border-input"
         }`}
       >
         <input {...getInputProps()} aria-label="Offer file" />
         {isWorking ? (
           <div role="status">
-            <LoaderCircle className="mx-auto h-8 w-8 animate-spin text-green-900" />
+            <LoaderCircle className="mx-auto h-8 w-8 animate-spin text-pitch-600" />
             <p className="mt-3 font-medium">Reading the offer</p>
             <p className="text-sm text-muted-foreground">
               This can take up to a minute.
@@ -61,7 +61,7 @@ export function AddOffer() {
           </div>
         ) : (
           <>
-            <FileUp className="mx-auto h-8 w-8 text-green-900" />
+            <FileUp className="mx-auto h-8 w-8 text-pitch-600" />
             <p className="mt-3 font-medium">Choose a file or drop it here</p>
             <p className="text-sm text-muted-foreground">
               PDF, photo or screenshot, up to 5 MB

@@ -14,6 +14,7 @@ Class project by Nadav Yehuda Ohayon, Rafi Cornick and Noach Beitler. The busine
 | Files | Supabase Storage, private | `supabase/migrations/3_init_storage.sql` |
 | Sign-in | Google, or email and password | `hooks/useAuth.ts` |
 | AI offer reader | OpenAI | `supabase/functions/read-offer/` |
+| Live exchange rates | European Central Bank, through Frankfurter | `lib/liveRates.ts` |
 | Payments | Stripe, test mode only | `supabase/functions/create-stripe-session/`, `stripe-webhook/` |
 
 ## Set it up

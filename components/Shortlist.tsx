@@ -4,7 +4,7 @@ import { usd } from "@/lib/format";
 import { shortlist } from "@/lib/shortlist";
 import { PlayerProfile, Program } from "@/types/models";
 
-const FIRST = 5;
+const FIRST = 4;
 
 export function Shortlist({
   player,
@@ -18,15 +18,18 @@ export function Shortlist({
 
   return (
     <div className="space-y-4">
-      <ol className="divide-y border-y">
+      <ol className="grid gap-3 md:grid-cols-2">
         {matches.slice(0, showAll ? undefined : FIRST).map((match) => (
-          <li key={match.program.program_id} className="flex gap-4 py-4">
-            <div className="w-12 shrink-0 text-center">
-              <p className="text-xl font-bold text-green-900">{match.score}</p>
+          <li
+            key={match.program.program_id}
+            className="flex gap-5 rounded-2xl border bg-white p-5"
+          >
+            <div className="w-14 shrink-0">
+              <p className="display text-4xl tabular-nums text-pitch-900">{match.score}</p>
               <p className="text-xs text-muted-foreground">of 100</p>
             </div>
             <div className="min-w-0 text-sm">
-              <p className="text-base font-medium">
+              <p className="text-base font-bold">
                 {match.program.name}, {match.program.state}
               </p>
               <p className="text-muted-foreground">
@@ -55,9 +58,9 @@ export function Shortlist({
         </Button>
       )}
       <p className="text-xs text-muted-foreground">
-        The score counts money (40), soccer (35) and studies (25). Prices are tuition,
-        fees, housing and meals before scholarships, checked in December 2026. The soccer
-        and study levels of the colleges are our own estimates.
+        The score counts money (40), soccer (35) and studies (25). Prices are tuition, fees,
+        housing and meals before scholarships, checked in December 2026. The soccer and
+        study levels of the colleges are our own estimates.
       </p>
     </div>
   );

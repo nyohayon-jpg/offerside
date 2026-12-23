@@ -1,4 +1,6 @@
 // Public page: Google asks for a privacy policy before other people can sign in.
+import { Page } from "@/components/Page";
+
 export const metadata = { title: "Privacy at Offerside" };
 
 const sections = [
@@ -18,6 +20,7 @@ const sections = [
       "OpenAI receives the offer file you upload, and your language, so that its AI can read the offer and explain it. If you type the numbers in yourself, nothing goes to OpenAI.",
       "Stripe receives your email address if you choose Premium. Payments are in test mode, so no real money is taken. Never enter a real card.",
       "From Google we use only your name, email address and picture, to sign you in.",
+      "Your browser asks Frankfurter for the exchange rates of the European Central Bank. Frankfurter doesn't receive your name or your offers.",
       "We don't sell your information and we show no ads.",
     ],
   },
@@ -39,28 +42,30 @@ const sections = [
 
 export default function Privacy() {
   return (
-    <div className="space-y-6">
-      <div>
-        <h1 className="text-3xl font-bold">Privacy</h1>
-        <p className="mt-2 text-muted-foreground">
-          Offerside is a class project that explains American college soccer
-          offers. This page was last changed on December 22, 2026.
+    <Page>
+      <div className="max-w-prose space-y-6">
+        <div>
+          <h1 className="display text-3xl sm:text-4xl">Privacy</h1>
+          <p className="mt-2 text-muted-foreground">
+            Offerside is a class project that explains American college soccer offers. This
+            page was last changed on December 23, 2026.
+          </p>
+        </div>
+        {sections.map((section) => (
+          <section key={section.title}>
+            <h2 className="text-xl font-semibold">{section.title}</h2>
+            <ul className="mt-2 list-disc space-y-1 pl-5">
+              {section.items.map((item) => (
+                <li key={item}>{item}</li>
+              ))}
+            </ul>
+          </section>
+        ))}
+        <p>
+          Before you upload an offer, you can cover names and addresses. The app only needs
+          the amounts and the conditions.
         </p>
       </div>
-      {sections.map((section) => (
-        <section key={section.title}>
-          <h2 className="text-xl font-semibold">{section.title}</h2>
-          <ul className="mt-2 list-disc space-y-1 pl-5">
-            {section.items.map((item) => (
-              <li key={item}>{item}</li>
-            ))}
-          </ul>
-        </section>
-      ))}
-      <p>
-        Before you upload an offer, you can cover names and addresses. The app
-        only needs the amounts and the conditions.
-      </p>
-    </div>
+    </Page>
   );
 }
