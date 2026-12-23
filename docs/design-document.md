@@ -1,6 +1,6 @@
 # Offerside: design document
 
-**Team members:** Nadav Yehuda Ohayon, Rafi Cornick, Noach Beitler · **Version:** 3, describes the app with the new design, live exchange rates and live college search, December 23, 2026
+**Team members:** Nadav Yehuda Ohayon, Rafi Cornick, Noach Beitler · **Version:** 3, describes the app with live data and chat, December 23, 2026
 
 Offerside is a working name. The app helps international soccer players and their families see what an American college scholarship offer will really cost them, before they say yes.
 
@@ -31,8 +31,9 @@ International families carry extra weight here. They cannot get U.S. government 
 4. **True cost.** The family checks the numbers the AI found, next to the words in the offer they came from. The app then calculates the four-year cost in dollars and in their own currency, and compares it with their budget.
 5. **My offers.** The dashboard lists every offer with what the family would pay, so the cheapest one is easy to see.
 6. **Questions for the coach.** The app writes the missing points as polite questions in English. The player copies them into an email. The app never contacts a coach by itself.
-7. **Live exchange rates.** Amounts in the family's currency use the European Central Bank's newest rates, through [Frankfurter](https://frankfurter.dev/). If the service doesn't answer, the app uses rates saved in our database.
-8. **College search with live data.** The player looks up almost any US college and sees its published price, how many students finish, and how many applicants are accepted. The numbers come from the US Department of Education's [College Scorecard](https://collegescorecard.ed.gov/). The app compares the price with the family's budget.
+7. **College search with live data.** The player looks up almost any US college and sees its published price, how many students finish, and how many applicants are accepted. The numbers come from the US Department of Education's [College Scorecard](https://collegescorecard.ed.gov/). The app compares the price with the family's budget.
+8. **Live exchange rates.** Amounts in the family's currency use the European Central Bank's newest rates, through [Frankfurter](https://frankfurter.dev/). If the service doesn't answer, the app uses rates saved in our database.
+9. **Chat about the offer.** The player asks questions in their own language, for example "What happens if the scholarship isn't renewed?". The AI gets the player's own offers and the costs that our code calculated, and it is told not to invent or calculate amounts.
 
 The budget is the "offside line" on every chart: an offer above the line costs more than the family can pay. Visitors can try this on the home page with an invented offer, without signing in.
 
@@ -68,8 +69,8 @@ Services already exist for finding colleges and contacting coaches, so that part
 
 | Plan | Price | Includes |
 |---|---|---|
-| Free | $0 | Profile, shortlist, college search, 1 offer read a month |
-| Premium | $15 a month, cancel any time | 30 offer reads a month |
+| Free | $0 | Profile, shortlist, college search, 1 offer read and 10 chat questions a month |
+| Premium | $15 a month, cancel any time | 30 offer reads and 200 chat questions a month |
 
 - **Why $15:** it is close to FUSE-ID's $14.99 plan and far below personal recruiting help. We have not tested this price with customers.
 - **Why a subscription:** receiving and negotiating offers takes months, and families can stop when they decide.
@@ -83,7 +84,7 @@ The class version uses Stripe's test mode, so nobody is charged.
 - Offers are private. Other users can't open them. The team that runs the app can reach stored data to maintain it.
 - A public privacy page says what the app stores, who receives it and how to delete it.
 - The AI reads and explains. Ordinary code does the arithmetic, and the family confirms every number first.
-- Uploaded offers are sent to OpenAI to be read, and the app says so before the upload.
+- Uploaded offers are sent to OpenAI to be read, and the app says so before the upload. The chat sends the question and the offer's details. We don't save the conversation.
 - Players under 18 need a parent's permission.
 - The app gives information. It is not legal, visa or financial advice, and it does not promise a scholarship.
 
@@ -98,5 +99,6 @@ The class version uses Stripe's test mode, so nobody is charged.
 
 - The shortlist ranks 12 programs. The college search covers almost every US college, but it doesn't know which ones have a soccer team.
 - College Scorecard is updated about once a year, so its prices are usually a little lower than today's.
+- The chat can make mistakes. The numbers on the page are the ones to trust.
 - Playing level is the player's own estimate. The levels of the colleges are ours. Neither is official.
 - Exchange rates and future price rises are estimates, and the app labels them that way.

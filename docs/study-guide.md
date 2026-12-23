@@ -37,7 +37,7 @@ Offerside helps soccer families outside the United States understand an American
 
 **What does the AI do, and what does it not do?** It copies amounts from the offer, explains it and lists what is missing. It does not calculate. (`supabase/functions/read-offer/prompt.ts`)
 
-**Why not let the AI calculate?** It can make arithmetic mistakes. Code gives the same answer every time, and we test it. (`offerRules.ts`, `lib/trueCost.ts`)
+**Why not let the AI calculate?** It can make arithmetic mistakes. Code gives the same answer every time, and we test it. (`offerRules.ts`, `trueCost.ts`)
 
 **What if the coach writes only "60%"?** The app counts 0, shows a warning and tells the family to ask. It does not guess.
 
@@ -52,6 +52,10 @@ Offerside helps soccer families outside the United States understand an American
 **Which data is live?** Exchange rates come from the European Central Bank each time a page opens. College prices and graduation rates come from the US Department of Education each time someone searches. (`lib/liveRates.ts`, `supabase/functions/college-data/`)
 
 **What if a live service is down?** For exchange rates we use the rates saved in our database. The college search shows an error message, and the rest of the app still works.
+
+**How does the chat know about my offer?** Our function loads the user's own offers, calculates the cost with our code, and gives both to the AI as facts. (`supabase/functions/chat/prompt.ts`)
+
+**Can the chat be wrong?** Yes. We tell it to use only the facts and not to calculate, but AI can still make mistakes. The page says so.
 
 **What does "offside" mean in the app?** The four-year price is above the family's budget line.
 

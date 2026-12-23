@@ -37,6 +37,7 @@ export function useAuth(): UseAuthReturn {
         ...profileResponse.data,
         email: userEmail,
         offers_read: usageResponse.data?.offers_read || 0,
+        chat_messages: usageResponse.data?.chat_messages || 0,
       });
     } catch (error) {
       console.error("Critical error fetching user profile:", error);

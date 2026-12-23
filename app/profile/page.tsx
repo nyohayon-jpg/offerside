@@ -46,8 +46,14 @@ export default function Profile() {
             <p>
               Offers read by AI this month: {user.offers_read} of {user.offers_limit}
             </p>
+            <p>
+              Chat questions this month: {user.chat_messages} of {isPremium ? 200 : 10}
+            </p>
             {!isPremium && (
-              <p>Premium costs $15 a month and reads 30 offers a month. Cancel any time.</p>
+              <p>
+                Premium costs $15 a month and reads 30 offers a month, with 200 chat
+                questions. Cancel any time.
+              </p>
             )}
             <Button onClick={manageSubscription} disabled={isOpening}>
               {isOpening

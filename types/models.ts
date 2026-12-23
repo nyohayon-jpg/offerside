@@ -12,6 +12,7 @@ export interface Profile {
 export type User = Profile & {
   email: string;
   offers_read: number;
+  chat_messages: number;
 };
 
 export interface PlayerProfile {

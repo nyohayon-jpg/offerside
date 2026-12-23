@@ -10,14 +10,16 @@ const sections = [
       "Your account: your email address, and your name and picture address if you sign in with Google.",
       "Your player profile: men's or women's team, position, soccer, study and English levels, yearly budget, currency and language.",
       "The offers you add: the file, the amounts, and the explanation the AI wrote.",
-      "Your plan and how many offers the AI read for you this month.",
+      "Your plan, and how many offers and chat questions the AI answered for you this month.",
+      "We don't save your chat. It disappears when you reload the page.",
     ],
   },
   {
     title: "Who else receives it",
     items: [
       "Supabase keeps our accounts, database and files. Vercel hosts the website.",
-      "OpenAI receives the offer file you upload, and your language, so that its AI can read the offer and explain it. If you type the numbers in yourself, nothing goes to OpenAI.",
+      "OpenAI receives the offer file you upload, and your language, so that its AI can read the offer and explain it. If you type the numbers in yourself, the numbers stay with us until you use the chat.",
+      "OpenAI also receives your chat questions, together with your offers' details and your player profile's budget, currency and language, so that it can answer.",
       "Stripe receives your email address if you choose Premium. Payments are in test mode, so no real money is taken. Never enter a real card.",
       "From Google we use only your name, email address and picture, to sign you in.",
       "Your browser asks Frankfurter for the exchange rates of the European Central Bank. Our server asks the US government's College Scorecard for the colleges you search. Neither receives your name or your offers.",

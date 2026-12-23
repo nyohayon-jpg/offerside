@@ -33,8 +33,8 @@ const plans = [
     price: "$0",
     items: [
       "1 offer read by AI each month",
-      "College shortlist and live college search",
-      "Type in more offers by hand",
+      "10 chat questions each month",
+      "College search and shortlist",
     ],
   },
   {
@@ -42,7 +42,7 @@ const plans = [
     price: "$15",
     items: [
       "30 offers read by AI each month",
-      "Everything in Free",
+      "200 chat questions each month",
       "Cancel any time",
     ],
   },
