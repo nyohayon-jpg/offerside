@@ -20,6 +20,7 @@ export function toRates(answer: FrankfurterRate[]): ExchangeRate[] {
     .map((r) => ({ currency: r.quote, per_usd: r.rate, rate_date: r.date }));
 }
 
+// The page never waits for this: the service is sometimes slow.
 // Returns an empty list if the service doesn't answer. The page then uses the rates
 // saved in our database.
 export async function fetchLiveRates(): Promise<ExchangeRate[]> {
@@ -27,7 +28,7 @@ export async function fetchLiveRates(): Promise<ExchangeRate[]> {
     const quotes = CURRENCIES.filter((c) => c !== "USD").join(",");
     const response = await fetch(
       `https://api.frankfurter.dev/v2/rates?base=USD&providers=ECB&quotes=${quotes}`,
-      { signal: AbortSignal.timeout(5000) }
+      { signal: AbortSignal.timeout(20000) }
     );
     if (!response.ok) return [];
     return toRates(await response.json());
