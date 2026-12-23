@@ -16,7 +16,7 @@ function TextList({ title, items }: { title: string; items: string[] }) {
   if (items.length === 0) return null;
   return (
     <div>
-      <h3 className="font-semibold">{title}</h3>
+      <h3 className="font-bold">{title}</h3>
       {/* dir="auto" shows Hebrew and Arabic from right to left. */}
       <ul dir="auto" className="mt-1 list-disc space-y-1 ps-5 text-sm">
         {items.map((item) => (
@@ -61,7 +61,7 @@ export function OfferDetails({ offerId }: { offerId: string }) {
   return (
     <div className="space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <h1 className="text-2xl font-bold">{offer.college || "New offer"}</h1>
+        <h1 className="display text-3xl sm:text-4xl">{offer.college || "New offer"}</h1>
         {fileUrl && (
           <Button asChild variant="outline" size="sm">
             <a href={fileUrl} target="_blank" rel="noopener noreferrer">

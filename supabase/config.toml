@@ -265,6 +265,12 @@ verify_jwt = false
 [functions.create-stripe-session]
 verify_jwt = false
 
+[functions.college-data]
+verify_jwt = false
+
+[functions.chat]
+verify_jwt = false
+
 # Stripe calls this function, and Stripe doesn't send a Supabase login token, so
 # Supabase must not require one. The function checks the Stripe-Signature header
 # instead, with the webhook signing secret (STRIPE_WEBHOOK_SECRET).

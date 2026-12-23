@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { fetchLiveRates, mergeRates } from "@/lib/liveRates";
 import { getSupabase } from "@/lib/supabase";
 import { ExchangeRate, PlayerProfile } from "@/types/models";
 
@@ -22,8 +23,11 @@ export function usePlayer() {
       const failed = playerResult.error ?? ratesResult.error;
       if (failed) setError(failed.message);
       setPlayer(playerResult.data);
-      setRates(ratesResult.data ?? []);
+      const saved = ratesResult.data ?? [];
+      setRates(saved);
       setIsLoading(false);
+      // The page is already usable. Swap in today's rates when they arrive.
+      setRates(mergeRates(saved, await fetchLiveRates()));
     };
     load();
   }, []);

@@ -4,9 +4,9 @@ import { useAuth } from "@/hooks/useAuth";
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { LoadingSkeleton } from "./LoadingSkeleton";
+import { Page } from "./Page";
 
-const PRIVACY_ROUTE = "/privacy";
-const PUBLIC_ROUTES = ["/", PRIVACY_ROUTE];
+const PUBLIC_ROUTES = ["/", "/privacy"];
 const DEFAULT_AUTHENTICATED_ROUTE = "/dashboard";
 const DEFAULT_PUBLIC_ROUTE = "/";
 
@@ -30,8 +30,12 @@ export function RouteGuard({ children }: { children: React.ReactNode }) {
     }
   }, [isLoggedIn, isLoading, pathname, router]);
 
-  // The privacy page is the same for everyone, so it never waits for the sign-in check.
-  if (!isReady && pathname !== PRIVACY_ROUTE) return <LoadingSkeleton />;
+  // Public pages show at once. They don't wait for the sign-in check.
+  if (!isReady && !PUBLIC_ROUTES.includes(pathname)) return (
+      <Page>
+        <LoadingSkeleton />
+      </Page>
+    );
 
   return <>{children}</>;
 }

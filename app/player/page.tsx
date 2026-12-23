@@ -7,6 +7,7 @@ import { Input } from "@/components/ui/input";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Field, SelectInput } from "@/components/Field";
 import { LoadingSkeleton } from "@/components/LoadingSkeleton";
+import { Page } from "@/components/Page";
 import { PlayerForm, usePlayer } from "@/hooks/usePlayer";
 import { local } from "@/lib/format";
 
@@ -53,8 +54,19 @@ const POSITIONS = [
   { value: "forward", label: "Forward" },
 ];
 const LANGUAGES = [
-  "English", "Arabic", "Dutch", "French", "German", "Hebrew", "Italian",
-  "Japanese", "Korean", "Norwegian", "Portuguese", "Spanish", "Swedish",
+  "English",
+  "Arabic",
+  "Dutch",
+  "French",
+  "German",
+  "Hebrew",
+  "Italian",
+  "Japanese",
+  "Korean",
+  "Norwegian",
+  "Portuguese",
+  "Spanish",
+  "Swedish",
 ].map((language) => ({ value: language, label: language }));
 
 export default function PlayerPage() {
@@ -70,7 +82,13 @@ export default function PlayerPage() {
     setForm(rest);
   }, [player]);
 
-  if (isLoading) return <LoadingSkeleton />;
+  if (isLoading) {
+    return (
+      <Page>
+        <LoadingSkeleton />
+      </Page>
+    );
+  }
 
   const set = (changes: Partial<PlayerForm>) => setForm({ ...form, ...changes });
   const rate = rates.find((r) => r.currency === form.currency) ?? null;
@@ -91,102 +109,104 @@ export default function PlayerPage() {
   };
 
   return (
-    <form onSubmit={handleSubmit} className="space-y-6">
-      <h1 className="text-2xl font-bold">Player profile</h1>
-      {loadError && <p className="text-sm text-red-700">{loadError}</p>}
-      <Card>
-        <CardHeader>
-          <CardTitle>Soccer and studies</CardTitle>
-        </CardHeader>
-        <CardContent className="grid gap-4 sm:grid-cols-2">
-          <Field id="team" label="Team">
-            <SelectInput
-              id="team"
-              value={form.team}
-              onChange={(v) => set({ team: v as PlayerForm["team"] })}
-              options={TEAMS}
-            />
-          </Field>
-          <Field id="position" label="Position">
-            <SelectInput
-              id="position"
-              value={form.position}
-              onChange={(v) => set({ position: v as PlayerForm["position"] })}
-              options={POSITIONS}
-            />
-          </Field>
-          <Field id="soccer_level" label="Playing level">
-            <SelectInput
-              id="soccer_level"
-              value={form.soccer_level}
-              onChange={(v) => set({ soccer_level: Number(v) })}
-              options={SOCCER_LEVELS}
-            />
-          </Field>
-          <Field id="grades_level" label="School grades">
-            <SelectInput
-              id="grades_level"
-              value={form.grades_level}
-              onChange={(v) => set({ grades_level: Number(v) })}
-              options={GRADES_LEVELS}
-            />
-          </Field>
-          <Field id="english_level" label="English">
-            <SelectInput
-              id="english_level"
-              value={form.english_level}
-              onChange={(v) => set({ english_level: Number(v) })}
-              options={ENGLISH_LEVELS}
-            />
-          </Field>
-        </CardContent>
-      </Card>
-      <Card>
-        <CardHeader>
-          <CardTitle>Family budget and language</CardTitle>
-        </CardHeader>
-        <CardContent className="grid gap-4 sm:grid-cols-2">
-          <Field
-            id="budget"
-            label="Budget a year, in US dollars"
-            hint={inLocal ? `About ${inLocal}` : "What your family can pay each year"}
-          >
-            <Input
+    <Page>
+      <form onSubmit={handleSubmit} className="space-y-6">
+        <h1 className="display text-3xl sm:text-4xl">Player profile</h1>
+        {loadError && <p className="text-sm text-red-700">{loadError}</p>}
+        <Card>
+          <CardHeader>
+            <CardTitle>Soccer and studies</CardTitle>
+          </CardHeader>
+          <CardContent className="grid gap-4 sm:grid-cols-2">
+            <Field id="team" label="Team">
+              <SelectInput
+                id="team"
+                value={form.team}
+                onChange={(v) => set({ team: v as PlayerForm["team"] })}
+                options={TEAMS}
+              />
+            </Field>
+            <Field id="position" label="Position">
+              <SelectInput
+                id="position"
+                value={form.position}
+                onChange={(v) => set({ position: v as PlayerForm["position"] })}
+                options={POSITIONS}
+              />
+            </Field>
+            <Field id="soccer_level" label="Playing level">
+              <SelectInput
+                id="soccer_level"
+                value={form.soccer_level}
+                onChange={(v) => set({ soccer_level: Number(v) })}
+                options={SOCCER_LEVELS}
+              />
+            </Field>
+            <Field id="grades_level" label="School grades">
+              <SelectInput
+                id="grades_level"
+                value={form.grades_level}
+                onChange={(v) => set({ grades_level: Number(v) })}
+                options={GRADES_LEVELS}
+              />
+            </Field>
+            <Field id="english_level" label="English">
+              <SelectInput
+                id="english_level"
+                value={form.english_level}
+                onChange={(v) => set({ english_level: Number(v) })}
+                options={ENGLISH_LEVELS}
+              />
+            </Field>
+          </CardContent>
+        </Card>
+        <Card>
+          <CardHeader>
+            <CardTitle>Family budget and language</CardTitle>
+          </CardHeader>
+          <CardContent className="grid gap-4 sm:grid-cols-2">
+            <Field
               id="budget"
-              type="number"
-              min={0}
-              max={500000}
-              required
-              value={form.budget_per_year || ""}
-              onChange={(e) => set({ budget_per_year: Number(e.target.value) })}
-            />
-          </Field>
-          <Field id="currency" label="Your currency">
-            <SelectInput
-              id="currency"
-              value={form.currency}
-              onChange={(v) => set({ currency: v })}
-              options={currencies.map((c) => ({ value: c, label: c }))}
-            />
-          </Field>
-          <Field
-            id="language"
-            label="Explain offers in"
-            hint="Used for offers you upload from now on"
-          >
-            <SelectInput
+              label="Budget a year, in US dollars"
+              hint={inLocal ? `About ${inLocal}` : "What your family can pay each year"}
+            >
+              <Input
+                id="budget"
+                type="number"
+                min={0}
+                max={500000}
+                required
+                value={form.budget_per_year || ""}
+                onChange={(e) => set({ budget_per_year: Number(e.target.value) })}
+              />
+            </Field>
+            <Field id="currency" label="Your currency">
+              <SelectInput
+                id="currency"
+                value={form.currency}
+                onChange={(v) => set({ currency: v })}
+                options={currencies.map((c) => ({ value: c, label: c }))}
+              />
+            </Field>
+            <Field
               id="language"
-              value={form.language}
-              onChange={(v) => set({ language: v })}
-              options={LANGUAGES}
-            />
-          </Field>
-        </CardContent>
-      </Card>
-      {error && <p className="text-sm text-red-700">{error}</p>}
-      <Button type="submit" disabled={isSaving}>
-        {isSaving ? "Saving..." : "Save profile"}
-      </Button>
-    </form>
+              label="Explain offers in"
+              hint="Used for offers you upload from now on"
+            >
+              <SelectInput
+                id="language"
+                value={form.language}
+                onChange={(v) => set({ language: v })}
+                options={LANGUAGES}
+              />
+            </Field>
+          </CardContent>
+        </Card>
+        {error && <p className="text-sm text-red-700">{error}</p>}
+        <Button type="submit" disabled={isSaving}>
+          {isSaving ? "Saving..." : "Save profile"}
+        </Button>
+      </form>
+    </Page>
   );
 }

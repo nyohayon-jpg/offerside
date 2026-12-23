@@ -12,6 +12,7 @@ export interface Profile {
 export type User = Profile & {
   email: string;
   offers_read: number;
+  chat_messages: number;
 };
 
 export interface PlayerProfile {
@@ -67,3 +68,6 @@ export interface Offer {
   evidence: { label: string; quote: string }[];
   created_at: string;
 }
+
+// One college from the US government's data. Comes from the college-data function.
+export type { College } from "@/supabase/functions/_shared/collegeRules";
