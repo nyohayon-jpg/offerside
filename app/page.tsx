@@ -33,7 +33,7 @@ const plans = [
     price: "$0",
     items: [
       "1 offer read by AI each month",
-      "Player profile and college shortlist",
+      "College shortlist and live college search",
       "Type in more offers by hand",
     ],
   },

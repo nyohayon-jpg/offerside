@@ -119,7 +119,12 @@ export default function Dashboard() {
         </section>
 
         <section>
-          <h2 className="display text-2xl sm:text-3xl">Colleges that may fit you</h2>
+          <div className="flex flex-wrap items-end justify-between gap-4">
+            <h2 className="display text-2xl sm:text-3xl">Colleges that may fit you</h2>
+            <Button asChild variant="outline" size="sm">
+              <Link href="/colleges">Search every US college</Link>
+            </Button>
+          </div>
           <div className="mt-6">
             {player ? (
               <Shortlist player={player} programs={programs} />

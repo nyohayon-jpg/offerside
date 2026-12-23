@@ -1,6 +1,6 @@
 # Offerside: design document
 
-**Team members:** Nadav Yehuda Ohayon, Rafi Cornick, Noach Beitler · **Version:** 3, describes the app with the new design and live exchange rates, December 23, 2026
+**Team members:** Nadav Yehuda Ohayon, Rafi Cornick, Noach Beitler · **Version:** 3, describes the app with the new design, live exchange rates and live college search, December 23, 2026
 
 Offerside is a working name. The app helps international soccer players and their families see what an American college scholarship offer will really cost them, before they say yes.
 
@@ -32,6 +32,7 @@ International families carry extra weight here. They cannot get U.S. government 
 5. **My offers.** The dashboard lists every offer with what the family would pay, so the cheapest one is easy to see.
 6. **Questions for the coach.** The app writes the missing points as polite questions in English. The player copies them into an email. The app never contacts a coach by itself.
 7. **Live exchange rates.** Amounts in the family's currency use the European Central Bank's newest rates, through [Frankfurter](https://frankfurter.dev/). If the service doesn't answer, the app uses rates saved in our database.
+8. **College search with live data.** The player looks up almost any US college and sees its published price, how many students finish, and how many applicants are accepted. The numbers come from the US Department of Education's [College Scorecard](https://collegescorecard.ed.gov/). The app compares the price with the family's budget.
 
 The budget is the "offside line" on every chart: an offer above the line costs more than the family can pay. Visitors can try this on the home page with an invented offer, without signing in.
 
@@ -67,7 +68,7 @@ Services already exist for finding colleges and contacting coaches, so that part
 
 | Plan | Price | Includes |
 |---|---|---|
-| Free | $0 | Profile, shortlist, 1 offer read a month |
+| Free | $0 | Profile, shortlist, college search, 1 offer read a month |
 | Premium | $15 a month, cancel any time | 30 offer reads a month |
 
 - **Why $15:** it is close to FUSE-ID's $14.99 plan and far below personal recruiting help. We have not tested this price with customers.
@@ -95,6 +96,7 @@ The class version uses Stripe's test mode, so nobody is charged.
 
 ## Limits of this version
 
-- The shortlist covers about 12 programs, not every college.
+- The shortlist ranks 12 programs. The college search covers almost every US college, but it doesn't know which ones have a soccer team.
+- College Scorecard is updated about once a year, so its prices are usually a little lower than today's.
 - Playing level is the player's own estimate. The levels of the colleges are ours. Neither is official.
 - Exchange rates and future price rises are estimates, and the app labels them that way.

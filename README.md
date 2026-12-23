@@ -15,6 +15,7 @@ Class project by Nadav Yehuda Ohayon, Rafi Cornick and Noach Beitler. The busine
 | Sign-in | Google, or email and password | `hooks/useAuth.ts` |
 | AI offer reader | OpenAI | `supabase/functions/read-offer/` |
 | Live exchange rates | European Central Bank, through Frankfurter | `lib/liveRates.ts` |
+| Live college data | College Scorecard, US Department of Education | `supabase/functions/college-data/` |
 | Payments | Stripe, test mode only | `supabase/functions/create-stripe-session/`, `stripe-webhook/` |
 
 ## Set it up
@@ -46,6 +47,7 @@ You need Node.js and accounts at Supabase, Google Cloud, OpenAI, Stripe and Verc
    | Name | Value |
    |---|---|
    | `OPENAI_API_KEY` | Your OpenAI key |
+   | `SCORECARD_API_KEY` | A free key from https://api.data.gov/signup/ |
    | `STRIPE_SECRET_KEY` | Your Stripe **test** key, `sk_test_...` |
    | `STRIPE_PRICE_ID` | The $15 monthly price, `price_...` |
    | `STRIPE_WEBHOOK_SECRET` | The webhook's signing secret, `whsec_...` |

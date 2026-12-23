@@ -20,7 +20,7 @@ const sections = [
       "OpenAI receives the offer file you upload, and your language, so that its AI can read the offer and explain it. If you type the numbers in yourself, nothing goes to OpenAI.",
       "Stripe receives your email address if you choose Premium. Payments are in test mode, so no real money is taken. Never enter a real card.",
       "From Google we use only your name, email address and picture, to sign you in.",
-      "Your browser asks Frankfurter for the exchange rates of the European Central Bank. Frankfurter doesn't receive your name or your offers.",
+      "Your browser asks Frankfurter for the exchange rates of the European Central Bank. Our server asks the US government's College Scorecard for the colleges you search. Neither receives your name or your offers.",
       "We don't sell your information and we show no ads.",
     ],
   },

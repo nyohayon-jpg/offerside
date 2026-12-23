@@ -49,7 +49,9 @@ Offerside helps soccer families outside the United States understand an American
 
 **Where do the college prices come from?** Ten come from college websites and two from College Board. Each has a link. The soccer and study levels are our own estimates. (`5_init_programs.sql`)
 
-**Which data is live?** The exchange rates. They come from the European Central Bank each time a page opens. If the service is down, we use the rates saved in our database. (`lib/liveRates.ts`)
+**Which data is live?** Exchange rates come from the European Central Bank each time a page opens. College prices and graduation rates come from the US Department of Education each time someone searches. (`lib/liveRates.ts`, `supabase/functions/college-data/`)
+
+**What if a live service is down?** For exchange rates we use the rates saved in our database. The college search shows an error message, and the rest of the app still works.
 
 **What does "offside" mean in the app?** The four-year price is above the family's budget line.
 

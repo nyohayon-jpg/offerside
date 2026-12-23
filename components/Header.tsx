@@ -7,6 +7,7 @@ import { useSignedIn } from "@/hooks/useSignedIn";
 
 const links = [
   { href: "/dashboard", label: "Offers" },
+  { href: "/colleges", label: "Colleges" },
   { href: "/player", label: "Player" },
   { href: "/profile", label: "Account" },
 ];
